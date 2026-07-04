@@ -1,0 +1,233 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] -🛍️ ShopEase</title>
+
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <link rel="stylesheet" href="~/ShopEase_Ecommerce.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Tektur:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+
+     /*    #loading {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #ddd;
+            border-top-color: #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        } */
+
+
+
+
+
+        .nav-link {
+            position: relative;
+            display: inline-block;
+            text-decoration: none; /* Remove default underline */
+        }
+
+            .nav-link::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                bottom: -3px; /* Adjust distance from text */
+                width: 0%;
+                height: 2px; /* Line thickness */
+                background-color: #ff6347; /* Line color */
+                transition: width 0.3s ease-in-out; /* Smooth animation */
+            }
+
+            .nav-link:hover::after {
+                width: 100%; /* Expand line to full width */
+            }
+
+        .footer {
+            position: fixed;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            background-color: #f8f9fa; /* Optional */
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        /*   //Below code is for google icons */
+
+        .nav-link {
+            display: flex; /* Align items in row */
+            align-items: center; /* Vertically align icon and text */
+            gap: 5px; /* Add space between icon and text */
+        }
+
+        .material-symbols-outlined {
+            font-size: 23px; /* Icon size */
+        }
+
+        .nav-link:hover span {
+            color: yellow;
+            transform: scale(1.2);
+            transition: all 0.3s ease;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-light bg-dark" style="height: 90px;">
+
+            <div class="container-fluid">
+                @* <a class="navbar-brand fw-bold text-warning" asp-area="" asp-controller="Home" asp-action="HomePage">
+                ShopEase
+                </a> *@
+                <a class="navbar-brand fw-bold text-warning" asp-area="" asp-controller="Home" asp-action="HomePage">
+                    <img src="~/ProImage/Shop.png" alt="ShopEase Logo" height="85">
+                </a>
+
+
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                    <ul class="navbar-nav">
+                        @* @if (TempData["userId"] == null)
+                        {
+                        <li class="nav-item">
+                        <input type="text" placeholder="Search..">
+                        </li>
+                        <li class="nav-item">
+                        <a class="nav-link text-white fw-semibold px-3" asp-area="" asp-controller="User" asp-action="Register">
+                        Register
+                        </a>
+                        </li>
+                        <li class="nav-item">
+                        <a class="nav-link text-white fw-semibold px-3 d-flex align-items-center gap-2" asp-controller="User" asp-action="Login">
+                        <span class="material-symbols-outlined">passkey</span> Login
+                        </a>
+                        </li>
+
+                        } *@
+                        <li class="nav-item">
+                            <form class="d-flex" asp-controller="Home" asp-action="Search" method="get">
+                                <input class="form-control me-2" type="text" name="query" placeholder="Search..." aria-label="Search">
+                                <button class="btn btn-outline-light" type="submit">Search</button>
+                            </form>
+                        </li>
+                        @if (TempData["userId"] == null)
+                        {
+                            
+                            <li class="nav-item">
+                                <a class="nav-link text-warning fw-semibold px-3" asp-controller="Home" asp-action="EmptyCart">
+                                    <span class="material-symbols-outlined">shopping_cart</span>
+
+                                    @if ((Context.Session.GetInt32("OrderCount") ?? 0) > 0)
+                                    {
+                                        <span class="badge bg-danger">@Context.Session.GetInt32("OrderCount")</span>
+                                    }
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-white fw-semibold px-3" asp-area="" asp-controller="User" asp-action="Register">
+                                    Register
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-white fw-semibold px-3 d-flex align-items-center gap-2" asp-controller="User" asp-action="Login">
+                                    <span class="material-symbols-outlined">passkey</span> Login
+                                </a>
+                            </li>
+
+                        }
+
+                        else
+                        {
+                            <li class="nav-item">
+                                <form class="d-flex" asp-controller="Home" asp-action="Search" method="get">
+                                    <input class="form-control me-2" type="text" name="query" placeholder="Search..." aria-label="Search">
+                                    <button class="btn btn-outline-light" type="submit">Search</button>
+                                </form>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link text-warning fw-semibold px-3" asp-controller="Home" asp-action="ViewOrder">
+                                    <span class="material-symbols-outlined">shopping_cart</span>
+
+                                    @if ((Context.Session.GetInt32("OrderCount") ?? 0) > 0)
+                                    {
+                                        <span class="badge bg-danger">@Context.Session.GetInt32("OrderCount")</span>
+                                    }
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link text-warning fw-semibold px-4" asp-controller="Home" asp-action="ViewCart">
+                                    ❤️Like
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-warning fw-semibold px-4" asp-controller="User" asp-action="Logout">⏻ Logout</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div id="loading">
+        <div class="spinner"></div>
+    </div>
+
+
+
+    <div class=w-100>
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2025 - <span class="text-warning">ShopEase</span> - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+    @* <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            document.getElementById("loading").style.display = "none";
+        });
+    </script> *@
+
+</body>
+</html>

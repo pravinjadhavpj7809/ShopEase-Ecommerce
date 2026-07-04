@@ -1,0 +1,91 @@
+﻿@model IEnumerable<ShopEase_Ecommerce.Models.Category>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>🛍️ E-Commerce Home</title>
+
+    <style>
+        .category-card {
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+
+            .category-card:hover {
+                transform: scale(1.05);
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            }
+
+            .category-card img {
+                height: 250px;
+                object-fit: cover;
+                border-top-left-radius: 10px;
+                border-top-right-radius: 10px;
+            }
+
+        .btn-primary {
+            background-color: #007bff;
+            border: none;
+            padding: 10px 20px;
+            font-weight: bold;
+            transition: background-color 0.3s ease-in-out;
+        }
+
+            .btn-primary:hover {
+                background-color: #0056b3;
+            }
+
+            /* body{
+            background-color: #cdbc4e;
+            } */
+    </style>
+
+</head>
+<body>
+    
+    <header class="bg-secondary text-center w-100 my-0 py-3" style="font-family: 'Tektur', sans-serif;">
+        <div class="container-fluid">
+            <h2 class="text-white">Welcome to ShopEase</h2>
+            <h4 class="text-warning">Find the best products at unbeatable prices</h4>
+        </div>
+        
+    </header>
+   
+    @if (ViewBag.MessNull != null)
+    {
+        <div class="alert alert-warning" style="text-align:center">@ViewBag.MessNull</div>
+    }
+
+    @if (ViewBag.Message != null)
+    {
+        <div class="alert alert-warning" style="text-align:center">@ViewBag.Message</div>
+    }
+
+    <section id="categories" class="container my-5">
+        <h3 class="text-center mb-4 text-danger">Shop by Categories</h3>
+        <div class="row g-4">
+            <!-- Added gap for spacing -->
+            @foreach (var cat in Model)
+            {
+                <div class="col-lg-4 col-md-6 col-sm-12">
+                    <div class="card category-card shadow-sm">
+                        <img src="@Url.Content("~/CatImage/"+cat.CatImage)" class="card-img-top" alt="@cat.CName">
+                        <div class="card-body text-center" style="height:120px">
+                            <h4 class="card-title">@cat.CName</h4>
+                            <a asp-action="ViewProducts" asp-route-id="@cat.CId" class="btn btn-primary">Shop Now</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+
+</body>
+</html>

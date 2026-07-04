@@ -1,0 +1,115 @@
+﻿@model IEnumerable<ShopEase_Ecommerce.Models.Cart>
+@{
+    ViewBag.Title = "Cart";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<head>
+    @* <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" /> *@
+</head>
+
+<h4 style="text-align:center">Hello @TempData["username"] Below is your ❤️ wishlist</h4>
+@if (TempData["Uni"] != null)
+{
+    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+        <strong>You Can't add!</strong>@TempData["Uni"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<style>
+    .products-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .bookmark-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 8px;
+        border-radius: 50%;
+        transition: 0.3s ease;
+        position: absolute;
+        top: 10px;
+        right: 10px;
+    }
+
+        .bookmark-btn:hover {
+            background-color: rgba(255, 0, 0, 0.1);
+        }
+
+        .bookmark-btn:active {
+            transform: scale(0.9);
+        }
+
+    .bookmark-btn {
+        font-size: 23px;
+        color: white;
+        transition: 0.3s;
+    }
+
+    .bookmark-btn.active .material-symbols-outlined {
+        color: gold;
+    }
+
+    .product {
+        position: relative;
+        border: 3px solid #ddd;
+        padding: 15px;
+        border-radius: 10px;
+        text-align: center;
+        box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+
+        .product img {
+            width: 100%; /* Makes image responsive */
+            height: 200px; /* Adjust height as needed */
+            object-fit: cover; /* Ensures the image fills the space without distortion */
+            border-radius: 10px;
+            display: block;
+        }
+
+
+        .product h5, .product p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .product button {
+            background: #e81540;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+            .product button:hover {
+                background: #ae0410;
+            }
+</style>
+<div class="products-container my-3">
+
+    @foreach(var cart in Model)
+    {
+        <div class="product">
+
+            <form asp-action="RemovefromCart" asp-route-id="@cart.CProId" method="post">
+                <button type="submit" class="bookmark-btn">
+                    <span class="material-symbols-outlined">
+                        favorite
+                    </span>
+                </button>
+            </form>
+
+            <img src="@Url.Content("~/ProImage/"+cart.CProImage)" alt=@cart.CProductName>
+            <h5>@cart.CProductName</h5>
+            <h5>@cart.CDate</h5>
+            <h5>@cart.Price</h5>          
+           
+        </div>
+    }
+</div>

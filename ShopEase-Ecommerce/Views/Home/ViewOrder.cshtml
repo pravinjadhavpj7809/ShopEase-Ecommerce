@@ -1,0 +1,10 @@
+﻿@model IEnumerable<ShopEase_Ecommerce.Models.Order>
+@{
+    ViewBag.Title = "View Orders";
+}
+
+@foreach(var order in Model)
+{
+    <h3>@order.OProductName</h3>
+    <h3>@order.OTotalAmount</h3>
+}

@@ -1,0 +1,37 @@
+﻿
+@{
+}
+
+<style>
+    .empty-cart {
+         text-align: center; 
+        margin-top: 5px;
+    }
+
+        .empty-cart video {
+            width: 500px;
+            height: auto;
+        }
+
+</style>
+@* <h3 style="text-align:center">Your cart is empty!</h3>
+<h5 style="text-align:center">To Continue shopping <span><a asp-action="Shop">Click Here</a></span></h5>
+<div class="empty-cart">
+    <video autoplay loop muted>      
+        <source src="~/CatImage/Empty Cart.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+   
+</div> *@
+<h3 style="text-align:center; margin-bottom: 5px;">Your cart is empty!</h3>
+<h5 style="text-align:center; margin-bottom: 10px;">
+    To Continue shopping
+    <span><a asp-action="HomePage">Click Here</a></span>
+</h5>
+
+<div class="empty-cart">
+    <video autoplay loop muted>
+        <source src="~/CatImage/Empty Cart.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+</div>

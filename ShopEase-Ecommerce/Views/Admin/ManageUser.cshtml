@@ -1,0 +1,39 @@
+﻿@model IEnumerable<ShopEase_Ecommerce.Models.User>
+@{
+    ViewData["Title"] = "ManageUser";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<h1>Manage User</h1>
+
+<table class="table table-striped table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>@Html.DisplayNameFor(x => x.UFirstName)</th>
+            <th>@Html.DisplayNameFor(x => x.ULastName)</th>
+            <th>@Html.DisplayNameFor(x => x.UEmail)</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var U in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(x => U.UFirstName)</td>
+                <td>@Html.DisplayFor(x => U.ULastName)</td>
+                <td>@Html.DisplayFor(x => U.UEmail)</td>
+                <td>
+                   
+                    <a href="@Url.Action("DeletUser", "Admin", new { id = U.UId})" class="btn btn-danger btn-sm d-flex align-items-center gap-1" style="width: 100px;" onclick="return confirm('Are you sure you want to delete this?');">
+                        <span class="material-symbols-outlined">delete</span>
+                        <span>Delete</span>
+                    </a>
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+
+

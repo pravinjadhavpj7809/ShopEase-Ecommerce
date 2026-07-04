@@ -1,0 +1,137 @@
+﻿@model IEnumerable<ShopEase_Ecommerce.Models.Product>
+
+@{
+    ViewData["Title"] = "View Products";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<head>
+    @*     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=bookmark_heart" /> *@
+
+    @* <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" /> *@
+
+</head>
+<style>
+    .products-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .bookmark-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 8px;
+        border-radius: 50%;
+        transition: 0.3s ease;
+        position: absolute;
+        top: 10px;
+        right: 10px;
+    }
+
+        .bookmark-btn:hover {
+            background-color: rgba(255, 0, 0, 0.1);
+        }
+
+        .bookmark-btn:active {
+            transform: scale(0.9);
+        }
+
+    .bookmark-btn {
+        font-size: 23px;
+        color: white;
+        transition: 0.3s;
+    }
+
+        .bookmark-btn.active .material-symbols-outlined {
+            color: gold;
+        }
+
+    .product {
+        position: relative;
+        border: 3px solid #ddd;
+        padding: 15px;
+        border-radius: 10px;
+        text-align: center;
+        box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+
+        .product img {
+            width: 100%; /* Makes image responsive */
+            height: 200px; /* Adjust height as needed */
+            object-fit: cover; /* Ensures the image fills the space without distortion */
+            border-radius: 10px;
+            display: block;
+        }
+
+
+        .product h5, .product p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .product button {
+            background: #e81540;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+            .product button:hover {
+                background: #ae0410;
+            }
+</style>
+
+<body>
+
+
+    <div class="products-container my-3">
+
+        @foreach (var pro in Model)
+        {
+
+            <div class="product">
+
+                <form asp-action="AddToCart" asp-route-id="@pro.PId" method="post">
+                    <button type="submit" class="bookmark-btn">
+                        <span class="material-symbols-outlined">
+                            favorite
+                        </span>
+                    </button>
+                </form>
+                <form asp-action="Order" asp-route-id="@pro.PId" method="post">
+                    <img src="@Url.Content("~/ProImage/"+pro.ProImage)" alt="@pro.PName">
+                    <h4>@pro.PName</h4>                
+                    <h5><span style="text-decoration: line-through;">Rs. @pro.PPrice</span></h5>
+
+                      <h4>Rs. @(pro.PPrice - (pro.PPrice * 0.2))</h4>
+
+
+                    @if (@pro.Stock != 0)
+                    {
+                        <h5 style="color:#fd3223">Stock: @pro.Stock remaining</h5>
+                    }
+                    else
+                    {
+                        <h5 style="color:red">Stock: Currently Out of Stock</h5>
+                    }
+                    <input type="submit" value="Order Now" class="btn btn-success">
+                </form>
+            </div>
+
+        }
+
+    </div>
+
+
+    <script>
+
+        function toggleBookmark(event, button) {
+            event.preventDefault(); // Prevents the default action (navigation)
+            button.classList.toggle("active");
+        }
+    </script>
+</body>
